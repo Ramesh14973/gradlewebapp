@@ -10,6 +10,7 @@
 <body>
     <h1>Welcome to the JSP Example Site!</h1>
     <p>This is a simple welcome page demonstrating JSP technology.</p>
+    <p>Using spring boot with gradle dependencies.</p>
     <p>Today's Date and Time: **<%= new Date() %>**</p>
 </body>
 </html>

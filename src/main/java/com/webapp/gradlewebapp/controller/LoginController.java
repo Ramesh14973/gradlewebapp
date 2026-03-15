@@ -25,7 +25,7 @@ public class LoginController {
     @RequestMapping(value="/login", method = RequestMethod.POST)
     public String showWelcomePage(ModelMap model, @RequestParam(name = "username") String username, @RequestParam(name = "password") String password){
  
-        System.out.println("User Name :"+username + " Password :"+password);
+        System.out.println("User Name :"+username + "\n Password :"+password);
 
         boolean isValidUser = service.validateUser(username, password);
  
@@ -33,6 +33,7 @@ public class LoginController {
 
         if (!isValidUser) {
             model.put("errorMessage", "Access Denied , Invalid Credentials");
+           // System.out.println("User Credentials not matching ...");
             return "login";
         }
  
