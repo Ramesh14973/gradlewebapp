@@ -1,5 +1,7 @@
 package com.webapp.gradlewebapp.controller;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
@@ -13,6 +15,7 @@ import com.webapp.gradlewebapp.services.LoginService;
 @Controller
 @SessionAttributes("name")
 public class LoginController {
+    private static final Logger logger = LogManager.getLogger(LoginController.class);
 
     @Autowired
     LoginService service;
@@ -25,15 +28,17 @@ public class LoginController {
     @RequestMapping(value="/login", method = RequestMethod.POST)
     public String showWelcomePage(ModelMap model, @RequestParam(name = "username") String username, @RequestParam(name = "password") String password){
  
-        System.out.println("User Name :"+username + "\n Password :"+password);
+        info("User Name :"+username + "\n Password :"+password);
+
+        debug("debug-User Name :"+username + "\n Password :"+password);
 
         boolean isValidUser = service.validateUser(username, password);
  
-        System.out.println("Validity :"+isValidUser);
+        info("Validity :"+isValidUser);
 
         if (!isValidUser) {
             model.put("errorMessage", "Access Denied , Invalid Credentials");
-           // System.out.println("User Credentials not matching ...");
+          info("User Credentials not matching ...");
             return "login";
         }
  
@@ -52,6 +57,12 @@ public class LoginController {
     }
  
  
+    private void debug(String strPrint){
+        logger.debug(strPrint);
+    } // End of debug
 
+    private void info(String strPrint){
+        logger.info(strPrint);
+    } // End of debug
 
 }
